@@ -5,8 +5,13 @@ const getAllPokemon = async (_req, res) => {
     const [rows] = await db.query('SELECT * FROM personajes ORDER BY id ASC');
     res.json(rows);
   } catch (error) {
-    res.status(500).json({ message: 'Error al obtener personajes Pokemon', error: error.message });
-  }
+  console.error('ERROR MYSQL:', error);
+
+  res.status(500).json({
+    message: 'Error al obtener personajes Pokemon',
+    error: error.message || error.sqlMessage || error.code || JSON.stringify(error)
+  });
+}
 };
 
 const getPokemonById = async (req, res) => {
